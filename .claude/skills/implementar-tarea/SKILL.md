@@ -12,6 +12,6 @@ description: Implementa una tarea de minimarket-pos de principio a fin, desde el
 5. **Implementa lo mínimo** siguiendo la skill `ponytail`. Nada fuera de alcance, aunque sea mejorable.
 6. **Tests** para la lógica no trivial (skill `escribir-tests`). Que prueben los criterios del issue.
 7. **Verifica de verdad:** ejecuta tests, linter y tipos. Revisa tu propio diff completo antes de entregar.
-8. **PR** con la plantilla: qué hace, cómo se probó (lo que realmente ejecutaste), qué partes generaste, y qué no pudiste verificar. Commits convencionales.
+8. **PR** con la plantilla: qué hace, qué cambió y la evidencia (lo que realmente ejecutaste), indicando qué no pudiste verificar. Commits convencionales.
 
 No hagas push a `main`, no agregues dependencias sin aprobación, no commitees secretos. Nunca digas "debería funcionar" sin haberlo ejecutado.

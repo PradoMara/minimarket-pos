@@ -39,7 +39,6 @@ Tipos: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 Se permite y se espera trabajar con agentes. Las reglas:
 
 - **Quien abre el PR es responsable de cada línea**, la haya escrito él o un agente. Debe poder explicarla.
-- Indica en el PR qué partes generó un agente.
 - Revisa el diff completo antes de abrir el PR. No abras PR con código que no entiendes.
 - Los agentes siguen `AGENTS.md`. Un agente puede ayudar a revisar, pero **la aprobación es siempre de una persona**.
 - Guía completa: `docs/ai/flujo-con-agentes.md`.
@@ -47,7 +46,7 @@ Se permite y se espera trabajar con agentes. Las reglas:
 ## 5. Pull requests
 
 - PR **pequeños y enfocados**: un solo cambio, que otra persona pueda revisar bien. Con agentes se escribe rápido; lo que importa es poder revisarlo.
-- Usa la plantilla de PR y complétala entera.
+- Explica qué hiciste y muestra la evidencia (comandos, resultados, capturas). La plantilla es una guía corta, no un formulario.
 - Se necesita **1 aprobación** de otro integrante. Nadie aprueba su propio PR.
 - Solo **squash merge**. El título del PR debe ser un commit convencional (será el commit en `main`).
 - Borra la rama después del merge.
