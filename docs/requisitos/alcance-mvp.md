@@ -4,20 +4,21 @@ La v1 es una app de escritorio que funciona sin internet, para un minimarket chi
 
 ## Entra en la v1
 
-1. **Login local con roles:** administrador y cajero.
-2. **Turno de caja:** abrir con fondo inicial y cerrar con cuadre.
-3. **Catálogo de productos:** crear, editar y desactivar, con código de barras, precio y categoría.
-4. **Buscar o escanear** un producto.
-5. **Carrito:** agregar, quitar y cambiar cantidades.
-6. **Totales e IVA** calculados en el backend.
-7. **Cobro en efectivo** con vuelto.
-8. **Pago con tarjeta** solo registrado como medio de pago, sin conectar con el terminal.
-9. **Comprobante interno** de venta, no tributario.
-10. **Stock por producto:** se descuenta al vender, con ajuste manual y registro de entradas simples.
-11. **Alerta de stock bajo** en pantalla.
-12. **Anular una venta** con motivo, devolviendo el stock.
-13. **Reporte básico** de ventas por turno y por día.
-14. **Respaldo** de la base local.
+1. **Login local con roles:** administrador y cajero; el administrador gestiona los usuarios.
+2. **Turno de caja:** abrir y cerrar. El saldo de la caja pasa solo de un turno al siguiente, sin ingresarlo a mano.
+3. **Retiros de efectivo:** el administrador registra cada retiro de la caja, con monto y motivo.
+4. **Catálogo de productos:** crear, editar y desactivar, con código de barras, precio y categoría.
+5. **Buscar o escanear** un producto.
+6. **Carrito:** agregar, quitar y cambiar cantidades.
+7. **Totales e IVA** calculados en el backend.
+8. **Cobro en efectivo** con vuelto.
+9. **Pago con tarjeta** solo registrado como medio de pago, sin conectar con el terminal.
+10. **Comprobante interno** de venta, no tributario.
+11. **Stock por producto:** se descuenta al vender, con ajuste manual y registro de entradas simples.
+12. **Alerta de stock bajo** en pantalla.
+13. **Anular una venta** con motivo, devolviendo el stock.
+14. **Reporte básico** de ventas por turno y por día.
+15. **Respaldo** de la base local.
 
 ## No entra en la v1
 
