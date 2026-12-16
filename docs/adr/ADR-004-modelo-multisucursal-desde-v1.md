@@ -14,12 +14,13 @@ Casos que el modelo debe poder representar sin rehacerse:
 
 ## Decisión
 
-1. **En la v1 hay un solo tenant, una sucursal y una caja.** Para el usuario no hay nada que elegir.
+1. **En la v1 hay un solo tenant, una sucursal y una caja.** Para el usuario no hay nada que elegir. El asistente de primer inicio pide el nombre del negocio y crea el tenant, la sucursal y la caja.
 2. **El modelo de datos ya es multisucursal** (complementa ADR-002):
    - Jerarquía: tenant → sucursal → caja.
    - Los registros de negocio llevan `tenant_id` y `sucursal_id`.
    - Los turnos y las ventas llevan además `caja_id`.
    - El inventario pertenece a la sucursal, no a la caja.
+   - El catálogo y los precios pertenecen a la sucursal (`sucursal_id`).
 3. **Los roles son datos, no código fijo.** La v1 solo ofrece administrador y cajero, pero agregar roles después no debe requerir cambiar el esquema.
 4. **Sincronización en la v2.** Idealmente la app está siempre conectada. Si no hay conexión, se vende igual contra SQLite local y los datos se suben cuando vuelva. La estrategia concreta (conflictos, orden) va en un ADR futuro.
 
@@ -33,9 +34,8 @@ Casos que el modelo debe poder representar sin rehacerse:
 - La v2 puede activar sucursales y cajas sin migraciones grandes.
 - Algunas columnas (`sucursal_id`, `caja_id`) tendrán siempre el mismo valor en la v1.
 - Hay que probar que las consultas respeten sucursal y tenant desde el principio.
+- Si en la v2 una empresa quiere el mismo catálogo en varias sucursales, habrá que copiarlo o sincronizarlo.
 
 ## Pendientes
 
-- Cómo se crean el tenant, la sucursal y la caja iniciales: [POR CONFIRMAR].
-- Catálogo y precios: ¿a nivel de tenant o de sucursal?: [POR CONFIRMAR].
 - Estrategia de sincronización y conflictos: [POR CONFIRMAR] (ver ADR-002).

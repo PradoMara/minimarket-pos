@@ -1,6 +1,6 @@
 # minimarket-pos
 
-Punto de venta (POS) y gestión de inventario para minimarkets y almacenes chilenos.
+Punto de venta (POS) y gestión de inventario para comercios chilenos de venta y almacén: minimarkets, almacenes, ferreterías y supermercados.
 
 - **Para quién:** pequeños comercios de Chile, con PCs viejos o nuevos (Windows y Linux). Pensado para escalar a otros países más adelante.
 - **Estado:** inicio del proyecto. Todavía no hay código de la app; ver [docs/tareas-iniciales.md](docs/tareas-iniciales.md).
