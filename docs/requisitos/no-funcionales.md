@@ -38,7 +38,7 @@ Estas metas se verifican a mano en el equipo de referencia antes de entregar.
 ## Preparación para la v2
 
 - **RNF-17** Todo registro de negocio tiene un ID UUID generado en el equipo y fechas de creación y de modificación (ADR-002).
-- **RNF-18** Todo registro de negocio lleva `tenant_id` y `sucursal_id`, y los turnos y ventas llevan además `caja_id` (ADR-004).
+- **RNF-18** Todo registro lleva `tenant_id`. Los datos de una sucursal (catálogo, precios, stock, turnos y ventas) llevan además `sucursal_id`; los usuarios y las categorías pertenecen al tenant y no lo llevan. Los turnos y ventas llevan además `caja_id` (ADR-004).
 
 ## Usabilidad
 

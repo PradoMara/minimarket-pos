@@ -1,6 +1,6 @@
 # Alcance del MVP (v1)
 
-La v1 es una app de escritorio que funciona sin internet, para un minimarket chico: **un tenant, una sucursal y una caja**. Su objetivo es sentar las bases (sobre todo el modelo de datos) para agregar sucursales, cajas y sincronización en la v2. Ver [ADR-004](../adr/ADR-004-modelo-multisucursal-desde-v1.md).
+La v1 es una app de escritorio que funciona sin internet, para un minimarket chico (el caso base; el público objetivo sigue siendo el de [AGENTS.md](../../AGENTS.md)): **un tenant, una sucursal y una caja**. Su objetivo es sentar las bases (sobre todo el modelo de datos) para agregar sucursales, cajas y sincronización en la v2. Ver [ADR-004](../adr/ADR-004-modelo-multisucursal-desde-v1.md).
 
 ## Entra en la v1
 
@@ -19,7 +19,6 @@ La v1 es una app de escritorio que funciona sin internet, para un minimarket chi
 13. **Anular una venta** con motivo, devolviendo el stock.
 14. **Reporte básico** de ventas por turno y por día.
 15. **Respaldo** de la base local: manual y automático diario, con restauración.
-16. **Ajustes:** el administrador configura si el negocio cobra con código de barras o sin él.
 
 ## No entra en la v1
 
@@ -49,4 +48,5 @@ La v1 es una app de escritorio que funciona sin internet, para un minimarket chi
 
 - El comprobante interno, aunque se imprima, **no reemplaza la boleta** y debe decir que no es un documento tributario. En Chile la boleta es obligatoria, así que el uso comercial real depende de integrarla.
 - Ya existe una simulación de la boleta del SII del proyecto anterior (Taller de Integración). En la v2 se retomará simulada y luego se conectará al SII real, cuando se resuelva el tema legal.
+- Una venta cuyo error se descubre después de cerrar el turno no se puede anular en la v1 (RF-41); es intencional y se revisará en la v2.
 - En la v1 no hay nube: el respaldo diario es la protección de los datos hasta la v2.

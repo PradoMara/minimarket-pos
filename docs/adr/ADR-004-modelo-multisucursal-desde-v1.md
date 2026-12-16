@@ -17,12 +17,12 @@ Casos que el modelo debe poder representar sin rehacerse:
 1. **En la v1 hay un solo tenant, una sucursal y una caja.** Para el usuario no hay nada que elegir. El asistente de primer inicio pide el nombre del negocio y crea el tenant, la sucursal y la caja.
 2. **El modelo de datos ya es multisucursal** (complementa ADR-002):
    - Jerarquía: tenant → sucursal → caja.
-   - Los registros de negocio llevan `tenant_id` y `sucursal_id`.
+   - Todo registro lleva `tenant_id`. Los datos de la sucursal (catálogo, precios, stock, turnos y ventas) llevan además `sucursal_id`. Los usuarios y las categorías pertenecen al tenant.
    - Los turnos y las ventas llevan además `caja_id`.
    - El inventario pertenece a la sucursal, no a la caja.
    - El catálogo y los precios pertenecen a la sucursal (`sucursal_id`).
 3. **Los roles son datos, no código fijo.** La v1 solo ofrece administrador y cajero, pero agregar roles después no debe requerir cambiar el esquema.
-4. **Sincronización en la v2.** Idealmente la app está siempre conectada. Si no hay conexión, se vende igual contra SQLite local y los datos se suben cuando vuelva. La estrategia concreta (conflictos, orden) va en un ADR futuro.
+4. **Sincronización en la v2.** En la v2 la app sincroniza cuando hay conexión. Sin conexión se vende igual contra SQLite local y los datos se suben cuando vuelva. La estrategia concreta (conflictos, orden) va en un ADR futuro.
 
 ## Alternativas descartadas
 

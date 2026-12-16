@@ -4,7 +4,7 @@ Solo cubren lo que entra en la v1 (ver [alcance-mvp.md](alcance-mvp.md)). Cada r
 
 **Supuestos de la v1:** un tenant, una sucursal y una caja (ADR-004); catálogo y precios por sucursal (ADR-004); moneda única, peso chileno sin decimales; roles administrador y cajero.
 
-El **cajero** solo vende. Solo ve la compra en curso y puede consultar el stock de un producto. Todo lo demás es del **administrador**.
+El **cajero** solo vende. El **administrador** también puede abrir y cerrar turno y vender (por ejemplo, cuando el dueño atiende la caja). Solo ve la compra en curso y puede consultar el stock de un producto. Todo lo demás es del **administrador**.
 
 ## Usuarios y acceso
 
@@ -21,11 +21,11 @@ El **cajero** solo vende. Solo ve la compra en curso y puede consultar el stock 
 El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería haber en la caja. La comparación con el efectivo real la hace el administrador al retirar dinero.
 
 - **RF-08** Sin turno abierto, el sistema no permite iniciar ni cobrar una venta.
-- **RF-09** El cajero abre su turno. Solo puede haber un turno abierto a la vez.
-- **RF-10** Al abrir el turno, el saldo inicial es el saldo esperado con que terminó la caja en el turno anterior, cargado automáticamente. No se ingresa a mano.
+- **RF-09** El cajero o el administrador abre su turno. Solo puede haber un turno abierto a la vez.
+- **RF-10** Al abrir el turno, el saldo inicial es el saldo esperado actual de la caja (el del cierre anterior, descontando los retiros hechos entre turnos), cargado automáticamente. No se ingresa a mano.
 - **RF-11** La primera vez que se usa la caja, el saldo inicial lo ingresa el administrador en el asistente de primer inicio (RF-05).
-- **RF-12** El cajero cierra su turno. Al cerrar, el sistema calcula el saldo esperado de la caja (el efectivo que debería haber): saldo inicial + ventas en efectivo − retiros − anulaciones en efectivo.
-- **RF-13** El saldo esperado al cerrar queda como saldo inicial del siguiente turno.
+- **RF-12** El usuario que abrió el turno lo cierra. Al cerrar, el sistema calcula el saldo esperado de la caja (el efectivo que debería haber): saldo inicial + efectivo recibido − vuelto − retiros − anulaciones en efectivo.
+- **RF-13** El saldo esperado al cerrar, menos los retiros posteriores, es el saldo inicial del siguiente turno (RF-10).
 - **RF-14** El administrador registra un retiro de efectivo con monto y motivo. El sistema guarda automáticamente la fecha, la hora y el usuario.
 - **RF-15** El retiro se puede registrar con el turno abierto o entre turnos, y actualiza el saldo de la caja.
 - **RF-16** El sistema no permite un retiro mayor al saldo esperado de la caja. No exige un monto mínimo en la caja: el administrador decide cuánto efectivo deja para dar vuelto.
@@ -62,7 +62,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 ## Anulación
 
 - **RF-40** El administrador anula una venta completa. Debe ingresar un motivo.
-- **RF-41** Solo se puede anular una venta cuyo turno sigue abierto.
+- **RF-41** Solo se puede anular una venta cuyo turno sigue abierto. Es intencional: un error descubierto después del cierre no se corrige en la v1.
 - **RF-42** Al anular, el stock de los productos de la venta se devuelve.
 - **RF-43** La venta anulada no se borra. Queda marcada como anulada, con motivo, usuario, fecha y hora, y no cuenta en los reportes de ventas.
 - **RF-44** Una venta ya anulada no se puede anular otra vez.
@@ -87,9 +87,5 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 
 ## Respaldo
 
-- **RF-57** El administrador genera un respaldo manual de la base local en un archivo, en la carpeta que elija. Además, el sistema genera un respaldo automático una vez al día. Se guarda en una carpeta local del equipo. Se conservan los últimos 7 respaldos diarios.
-- **RF-58** El administrador restaura la base desde un archivo de respaldo.
-
-## Ajustes
-
-- **RF-59** El administrador configura en ajustes si el negocio cobra con código de barras o sin él (por monto libre).
+- **RF-57** El administrador genera un respaldo manual de la base local en un archivo, en la carpeta que elija. Además, el sistema genera un respaldo automático una vez al día. Se guarda en una carpeta local del equipo. Si la app no se abrió ese día, no se genera respaldo ese día; se genera al abrirla. Se conservan los últimos 7 respaldos diarios.
+- **RF-58** El administrador restaura la base desde un archivo de respaldo. Antes de reemplazar los datos actuales, el sistema pide confirmación.
