@@ -2,49 +2,53 @@
 
 Se miden contra el [equipo de referencia](equipo-referencia.md). Las cifras son una propuesta inicial: se validan midiendo en ese equipo y se ajustan en el PR si hace falta.
 
-## Rendimiento
+**IDs:** `RNF-<SECCIÓN>-NN`. Un ID publicado en `main` no se renumera ni se reutiliza (ver [funcionales.md](funcionales.md)).
 
-Estas metas se verifican a mano en el equipo de referencia antes de entregar.
+## Rendimiento (RDM)
 
-- **RNF-01** Agregar un producto al carrito (desde el escaneo o la selección hasta verlo en el carrito) tarda 1 segundo o menos.
-- **RNF-02** Confirmar un cobro (venta registrada, stock descontado y comprobante generado) tarda 2 segundos o menos.
-- **RNF-03** Con una venta en curso, la app usa 300 MB de RAM o menos.
+Estas metas se verifican a mano en el equipo de referencia, con el volumen de datos de referencia, antes de entregar.
 
-## Offline
+- **RNF-RDM-01** Agregar un producto al carrito (desde el escaneo o la selección hasta verlo en el carrito) tarda 1 segundo o menos. Falta confirmar midiendo que es aceptable con escaneo continuo: [POR CONFIRMAR].
+- **RNF-RDM-02** Confirmar un cobro (venta registrada, stock descontado y comprobante mostrado en pantalla) tarda 2 segundos o menos. La impresión térmica no cuenta en esta meta.
+- **RNF-RDM-03** Con una venta en curso, la app usa 300 MB de RAM o menos, sumando todos sus procesos (incluido el WebView de Wails). Cifra por medir.
+- **RNF-RDM-04** Buscar un producto por nombre muestra resultados en 1 segundo o menos. Cifra por medir: [POR CONFIRMAR].
+- **RNF-RDM-05** Tiempo máximo de arranque de la app: [POR CONFIRMAR].
 
-- **RNF-04** Todas las funciones de la v1 funcionan sin conexión a internet. La app no la pide ni muestra errores de red en ningún momento.
+## Offline (OFF)
 
-## Plataformas
+- **RNF-OFF-01** Todas las funciones de la v1 funcionan sin conexión a internet. La app no la pide ni muestra errores de red en ningún momento.
 
-- **RNF-05** La app funciona con las mismas funciones en Windows 10 (64 bits) y en Ubuntu 22.04 LTS o Debian 12 (64 bits). Windows 7 y 8.1 están descartados.
-- **RNF-06** La interfaz es responsiva y se adapta al tamaño de la ventana. Se prueba como mínimo en 1366×768, sin scroll horizontal ni elementos cortados.
+## Plataformas (PLT)
 
-## Confiabilidad e integridad de datos
+- **RNF-PLT-01** La app funciona con las mismas funciones en Windows 10 (64 bits) y en Ubuntu 22.04 LTS o Debian 12 (64 bits). Windows 7 y 8.1 están descartados.
+- **RNF-PLT-02** La interfaz es responsiva y se adapta al tamaño de la ventana. Se prueba como mínimo en 1366×768, sin scroll horizontal ni elementos cortados.
 
-- **RNF-07** Si se corta la luz o se cierra la app a la fuerza durante un cobro, la venta queda completa (con su stock descontado) o no queda registrada. Nunca a medias.
-- **RNF-08** Los montos se guardan y calculan en pesos enteros, sin decimales ni errores de redondeo.
-- **RNF-09** Después de restaurar un respaldo, la app abre y muestra los datos del respaldo.
+## Confiabilidad e integridad de datos (CON)
 
-## Seguridad
+- **RNF-CON-01** Si se corta la luz o se cierra la app a la fuerza durante un cobro, la venta queda completa (con su stock descontado) o no queda registrada. Nunca a medias.
+- **RNF-CON-02** Los montos se guardan y calculan en pesos enteros, sin decimales. El redondeo del IVA sigue la regla de RF-VEN-09.
+- **RNF-CON-03** Después de restaurar un respaldo, la app abre y muestra los datos del respaldo.
 
-- **RNF-10** Las contraseñas se guardan con un hash lento (argon2id), nunca en texto plano (ADR-005).
-- **RNF-11** Los permisos por rol se validan en el backend, no solo en la interfaz. Un cajero no puede ejecutar operaciones de administrador aunque modifique la interfaz.
-- **RNF-12** La app nunca pide ni guarda datos de tarjeta (número, vencimiento o CVV).
-- **RNF-13** Las operaciones críticas (apertura y cierre de turno, retiros, anulaciones, ajustes de stock, reimpresión de comprobantes) registran usuario, fecha y hora, y la app no permite editar ni borrar ese registro.
-- **RNF-14** Tras 3 intentos fallidos consecutivos de inicio de sesión, el usuario queda bloqueado durante 15 minutos.
-- **RNF-15** Se registran los inicios de sesión y los intentos fallidos, con usuario, fecha y hora.
-- **RNF-16** La tabla de usuarios guarda el origen de cada cuenta (en la v1, siempre local), para poder sumar otro proveedor de identidad, como Google, en la v2 (ADR-005).
+## Seguridad (SEG)
 
-## Preparación para la v2
+- **RNF-SEG-01** Las contraseñas se guardan con un hash lento (argon2id), nunca en texto plano (ADR-005).
+- **RNF-SEG-02** Los permisos por rol se validan en el backend, no solo en la interfaz. Un cajero no puede ejecutar operaciones de administrador aunque modifique la interfaz.
+- **RNF-SEG-03** La app nunca pide ni guarda datos de tarjeta (número, vencimiento o CVV).
+- **RNF-SEG-04** Las operaciones críticas (apertura y cierre de turno, retiros, ingresos y ajustes de caja, anulaciones, ajustes de stock, reimpresión de comprobantes) registran usuario, fecha y hora, y la app no permite editar ni borrar ese registro.
+- **RNF-SEG-05** Tras 3 intentos fallidos consecutivos de inicio de sesión, el usuario queda bloqueado durante 15 minutos.
+- **RNF-SEG-06** Se registran los inicios de sesión y los intentos fallidos, con usuario, fecha y hora.
+- **RNF-SEG-07** La tabla de usuarios guarda el origen de cada cuenta (en la v1, siempre local), para poder sumar otro proveedor de identidad, como Google, en la v2 (ADR-005).
 
-- **RNF-17** Todo registro de negocio tiene un ID UUID generado en el equipo y fechas de creación y de modificación (ADR-002).
-- **RNF-18** Todo registro lleva `tenant_id`. Los datos de una sucursal (catálogo, precios, stock, turnos y ventas) llevan además `sucursal_id`; los usuarios y las categorías pertenecen al tenant y no lo llevan. Los turnos y ventas llevan además `caja_id` (ADR-004).
+## Preparación para la v2 (V2)
 
-## Usabilidad
+- **RNF-V2-01** Todo registro de negocio tiene un ID UUID generado en el equipo y fechas de creación y de modificación (ADR-002).
+- **RNF-V2-02** Todo registro lleva `tenant_id`. Todo registro operativo lleva además `sucursal_id` y todo movimiento de dinero lleva además `caja_id`. Los usuarios y las categorías pertenecen al tenant y no llevan `sucursal_id` (ADR-004).
 
-- **RNF-19** El flujo completo de una venta (agregar productos, cobrar y generar el comprobante) se puede hacer solo con teclado y lector de código de barras, sin mouse.
-- **RNF-20** La interfaz y los mensajes de error están en español de Chile.
+## Usabilidad (USA)
 
-## Calidad
+- **RNF-USA-01** El flujo completo de una venta (agregar productos, cobrar y generar el comprobante) se puede hacer solo con teclado y lector de código de barras, sin mouse.
+- **RNF-USA-02** La interfaz y los mensajes de error están en español de Chile.
 
-- **RNF-21** La lógica de negocio crítica (totales, IVA, vuelto, saldo de caja y stock) tiene tests automatizados que pasan antes de abrir cada PR.
+## Calidad (CAL)
+
+- **RNF-CAL-01** La lógica crítica (totales, IVA, vuelto, saldo de caja y stock) tiene tests automatizados.

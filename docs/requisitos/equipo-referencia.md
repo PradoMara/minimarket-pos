@@ -13,6 +13,10 @@ PC mínimo contra el que se miden los requisitos no funcionales (ver `no-funcion
 | Periféricos | Lector de código de barras USB en modo teclado | Impresora térmica recomendada, pero opcional |
 | Internet | No requerido | La app es offline-first (ADR-002) |
 
+## Volumen de datos de referencia
+
+5.000 productos y 2 años de ventas a 300 ventas por día. [POR CONFIRMAR]
+
 ## Cómo probar
 
 - Ideal: un PC real con estas características.

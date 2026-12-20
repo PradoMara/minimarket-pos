@@ -14,7 +14,8 @@ Un integrante planteó usar Google o AWS para el inicio de sesión en vez de un 
    - Bloqueo del usuario durante 15 minutos tras 3 intentos fallidos consecutivos.
    - Permisos por rol validados en el backend.
    - Registro de inicios de sesión e intentos fallidos.
-2. **Login con Google en la v2**, manteniendo el login local como respaldo. La tabla de usuarios guarda desde la v1 el origen de la cuenta (local) para poder sumar ese proveedor.
+2. **Recuperación del administrador:** sin nube ni correo, el asistente de primer inicio muestra una clave de recuperación una sola vez. Con ella se restablece la contraseña de un administrador. No se puede desactivar al último administrador activo.
+3. **Login con Google en la v2**, manteniendo el login local como respaldo. La tabla de usuarios guarda desde la v1 el origen de la cuenta (local) para poder sumar ese proveedor.
 
 ## Alternativas descartadas
 
@@ -29,4 +30,4 @@ Un integrante planteó usar Google o AWS para el inicio de sesión en vez de un 
 
 ## Pendientes
 
-- Ninguno por ahora.
+- Cómo se genera y se guarda la clave de recuperación: [POR CONFIRMAR].

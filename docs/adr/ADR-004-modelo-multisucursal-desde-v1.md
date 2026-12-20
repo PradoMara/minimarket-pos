@@ -17,8 +17,8 @@ Casos que el modelo debe poder representar sin rehacerse:
 1. **En la v1 hay un solo tenant, una sucursal y una caja.** Para el usuario no hay nada que elegir. El asistente de primer inicio pide el nombre del negocio y crea el tenant, la sucursal y la caja.
 2. **El modelo de datos ya es multisucursal** (complementa ADR-002):
    - Jerarquía: tenant → sucursal → caja.
-   - Todo registro lleva `tenant_id`. Los datos de la sucursal (catálogo, precios, stock, turnos y ventas) llevan además `sucursal_id`. Los usuarios y las categorías pertenecen al tenant.
-   - Los turnos y las ventas llevan además `caja_id`.
+   - Todo registro lleva `tenant_id`. Todo registro operativo (catálogo, precios, stock y sus movimientos, turnos, ventas, anulaciones, comprobantes y movimientos de caja) lleva además `sucursal_id`. Los usuarios y las categorías pertenecen al tenant.
+   - Todo movimiento de dinero (turnos, ventas, retiros, ingresos y ajustes de caja) lleva además `caja_id`. Un retiro entre turnos lleva su propia `caja_id`: no la hereda de un turno.
    - El inventario pertenece a la sucursal, no a la caja.
    - El catálogo y los precios pertenecen a la sucursal (`sucursal_id`).
 3. **Los roles son datos, no código fijo.** La v1 solo ofrece administrador y cajero, pero agregar roles después no debe requerir cambiar el esquema.
@@ -28,6 +28,7 @@ Casos que el modelo debe poder representar sin rehacerse:
 
 - **Modelo simple de una caja y migrar en la v2:** obliga a migrar datos reales y a tocar casi todas las tablas.
 - **Soportar multisucursal completo en la v1 (UI y lógica):** alarga la v1 sin necesidad; solo se prepara el modelo.
+- **Catálogo del tenant con precio y stock por sucursal:** facilita los reportes consolidados y evita copiar el catálogo, pero hace más complejo el modelo y la v1 (un solo local) no lo necesita. Se descartó para no ampliar el alcance; se puede reconsiderar en la v2.
 
 ## Consecuencias
 
@@ -35,6 +36,8 @@ Casos que el modelo debe poder representar sin rehacerse:
 - Algunas columnas (`sucursal_id`, `caja_id`) tendrán siempre el mismo valor en la v1.
 - Hay que probar que las consultas respeten sucursal y tenant desde el principio.
 - Si en la v2 una empresa quiere el mismo catálogo en varias sucursales, habrá que copiarlo o sincronizarlo.
+- En la v2, los reportes consolidados por producto exigen cruzar registros de distintas sucursales por código de barras.
+- "Los roles son datos" implica tener desde la v1 una tabla de permisos por rol.
 
 ## Pendientes
 

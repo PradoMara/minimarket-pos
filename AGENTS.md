@@ -4,7 +4,7 @@ Guía para personas y agentes de IA que trabajan en este repo. Si algo de aquí 
 
 ## Proyecto
 
-minimarket-pos: POS y gestión de inventario para comercios chilenos de venta y almacén: minimarkets, almacenes, ferreterías y supermercados.
+minimarket-pos: POS y gestión de inventario para minimarkets y almacenes chilenos.
 App de escritorio para Windows y Linux, ligera, pensada para PCs viejos y nuevos.
 Offline-first: la venta funciona siempre contra SQLite local. La nube llega en fase 2.
 
