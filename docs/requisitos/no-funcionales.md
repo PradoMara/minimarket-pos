@@ -28,16 +28,18 @@ Estas metas se verifican a mano en el equipo de referencia, con el volumen de da
 - **RNF-CON-01** Si se corta la luz o se cierra la app a la fuerza durante un cobro, la venta queda completa (con su stock descontado) o no queda registrada. Nunca a medias.
 - **RNF-CON-02** Los montos se guardan y calculan en pesos enteros, sin decimales. El redondeo del IVA sigue la regla de RF-VEN-09.
 - **RNF-CON-03** Después de restaurar un respaldo, la app abre y muestra los datos del respaldo.
+- **RNF-CON-04** Las fechas se guardan en UTC y se muestran en la hora local del equipo.
 
 ## Seguridad (SEG)
 
 - **RNF-SEG-01** Las contraseñas se guardan con un hash lento (argon2id), nunca en texto plano (ADR-005).
 - **RNF-SEG-02** Los permisos por rol se validan en el backend, no solo en la interfaz. Un cajero no puede ejecutar operaciones de administrador aunque modifique la interfaz.
 - **RNF-SEG-03** La app nunca pide ni guarda datos de tarjeta (número, vencimiento o CVV).
-- **RNF-SEG-04** Las operaciones críticas (apertura y cierre de turno, retiros, ingresos y ajustes de caja, anulaciones, ajustes de stock, reimpresión de comprobantes) registran usuario, fecha y hora, y la app no permite editar ni borrar ese registro.
+- **RNF-SEG-04** Las operaciones críticas (apertura y cierre de turno, retiros y sus correcciones, ingresos y ajustes de caja, anulaciones, ajustes de stock, reimpresión de comprobantes) registran usuario, fecha y hora, y la app no permite editar ni borrar ese registro.
 - **RNF-SEG-05** Tras 3 intentos fallidos consecutivos de inicio de sesión, el usuario queda bloqueado durante 15 minutos.
 - **RNF-SEG-06** Se registran los inicios de sesión y los intentos fallidos, con usuario, fecha y hora.
 - **RNF-SEG-07** La tabla de usuarios guarda el origen de cada cuenta (en la v1, siempre local), para poder sumar otro proveedor de identidad, como Google, en la v2 (ADR-005).
+- **RNF-SEG-08** El sistema rechaza una contraseña vacía o más corta que el largo mínimo. Largo mínimo: [POR CONFIRMAR].
 
 ## Preparación para la v2 (V2)
 

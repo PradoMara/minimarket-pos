@@ -20,7 +20,6 @@ Casos que el modelo debe poder representar sin rehacerse:
    - Todo registro lleva `tenant_id`. Todo registro operativo (catálogo, precios, stock y sus movimientos, turnos, ventas, anulaciones, comprobantes y movimientos de caja) lleva además `sucursal_id`. Los usuarios y las categorías pertenecen al tenant.
    - Todo movimiento de dinero (turnos, ventas, retiros, ingresos y ajustes de caja) lleva además `caja_id`. Un retiro entre turnos lleva su propia `caja_id`: no la hereda de un turno.
    - El inventario pertenece a la sucursal, no a la caja.
-   - El catálogo y los precios pertenecen a la sucursal (`sucursal_id`).
 3. **Los roles son datos, no código fijo.** La v1 solo ofrece administrador y cajero, pero agregar roles después no debe requerir cambiar el esquema.
 4. **Sincronización en la v2.** En la v2 la app sincroniza cuando hay conexión. Sin conexión se vende igual contra SQLite local y los datos se suben cuando vuelva. La estrategia concreta (conflictos, orden) va en un ADR futuro.
 

@@ -6,7 +6,7 @@ Solo cubren lo que entra en la v1 (ver [alcance-mvp.md](alcance-mvp.md)). Cada r
 
 **Supuestos de la v1:** un tenant, una sucursal y una caja (ADR-004); catálogo y precios por sucursal (ADR-004); moneda única, peso chileno sin decimales; roles administrador y cajero; cantidades enteras (sin productos por peso ni fraccionados).
 
-**Roles.** El **cajero** abre y cierra su turno, vende, consulta el stock de un producto y reimprime comprobantes de su turno abierto. Solo ve la compra en curso. El **administrador** puede hacer todo lo del cajero (por ejemplo, cuando el dueño atiende la caja) y además es el único que gestiona catálogo, stock, usuarios, movimientos de caja, anulaciones, reportes, ajustes y respaldo.
+**Roles.** El **cajero** abre y cierra su turno, vende, consulta el stock de un producto y reimprime comprobantes de su turno abierto. No ve el saldo de la caja ni las ventas de otros turnos. El **administrador** puede hacer todo lo del cajero (por ejemplo, cuando el dueño atiende la caja), también vender dentro de un turno abierto por otro usuario (RF-CAJ-17), y además es el único que gestiona catálogo, stock, usuarios, movimientos de caja, anulaciones, reportes y respaldo.
 
 ## Usuarios y acceso (USR)
 
@@ -16,9 +16,10 @@ Solo cubren lo que entra en la v1 (ver [alcance-mvp.md](alcance-mvp.md)). Cada r
 - **RF-USR-04** Un usuario desactivado no puede iniciar sesión.
 - **RF-USR-05** Al abrir la app sin usuarios creados, un asistente de primer inicio pide el nombre del negocio, el usuario y la contraseña del administrador y el saldo inicial de la caja. Con esos datos crea el tenant, la sucursal, la caja y el administrador inicial.
 - **RF-USR-06** El usuario puede cerrar sesión.
-- **RF-USR-07** El cajero no puede acceder a las funciones exclusivas del administrador (catálogo, stock, usuarios, movimientos de caja, anulaciones, reportes, ajustes, respaldo).
+- **RF-USR-07** El cajero no puede acceder a las funciones exclusivas del administrador (catálogo, stock, usuarios, movimientos de caja, anulaciones, reportes, respaldo).
 - **RF-USR-08** El sistema no permite desactivar ni cambiar de rol al último administrador activo.
 - **RF-USR-09** El asistente de primer inicio muestra una clave de recuperación una sola vez. Con esa clave se puede restablecer la contraseña de un administrador sin iniciar sesión. Cómo se genera y se guarda la clave: [POR CONFIRMAR].
+- **RF-USR-10** El administrador puede desbloquear a un usuario bloqueado (RNF-SEG-05). El desbloqueo queda registrado con usuario, fecha y hora.
 
 ## Turno y caja (CAJ)
 
@@ -29,7 +30,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 - **RF-CAJ-03** Al abrir el turno, el saldo inicial es el saldo esperado actual de la caja (el del cierre anterior, más los movimientos de caja hechos entre turnos), cargado automáticamente. No se ingresa a mano.
 - **RF-CAJ-04** La primera vez que se usa la caja, el saldo inicial lo ingresa el administrador en el asistente de primer inicio (RF-USR-05).
 - **RF-CAJ-05** El usuario que abrió el turno lo cierra. El administrador también puede cerrar el turno abierto por otro usuario. No hay duración máxima de turno.
-- **RF-CAJ-06** Al cerrar, el sistema calcula el saldo esperado de la caja (el efectivo que debería haber): saldo inicial + efectivo recibido − vuelto − retiros − anulaciones en efectivo + ingresos de efectivo ± ajustes de caja. El sistema no muestra ese saldo al cajero; solo lo ve el administrador (cierre a ciegas).
+- **RF-CAJ-06** Al cerrar, el sistema calcula el saldo esperado de la caja (el efectivo que debería haber): saldo inicial + efectivo recibido − vuelto − retiros ± correcciones de retiro − anulaciones en efectivo + ingresos de efectivo ± ajustes de caja. Quien cierra ingresa el efectivo contado sin ver el saldo esperado (cierre a ciegas). El sistema guarda el conteo y la diferencia con el saldo esperado (faltante o sobrante); solo el administrador ve el saldo esperado y la diferencia. El conteo no cambia el saldo esperado: si corresponde, el administrador lo corrige con un ajuste de caja (RF-CAJ-14).
 - **RF-CAJ-07** El saldo esperado al cerrar, más los movimientos de caja posteriores, es el saldo inicial del siguiente turno (RF-CAJ-03).
 - **RF-CAJ-08** El administrador registra un retiro de efectivo con monto y motivo. El sistema guarda automáticamente la fecha, la hora y el usuario.
 - **RF-CAJ-09** Un pago a proveedores con efectivo de la caja se registra como retiro, con el proveedor o el concepto en el motivo.
@@ -38,8 +39,10 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 - **RF-CAJ-12** El administrador corrige un retiro mal registrado con un movimiento inverso que hace referencia al retiro original. El retiro original no se edita ni se borra (RNF-SEG-04).
 - **RF-CAJ-13** El administrador registra un ingreso de efectivo con monto y motivo (por ejemplo, sencillo para dar vuelto). El sistema guarda la fecha, la hora y el usuario, y el saldo esperado aumenta.
 - **RF-CAJ-14** El administrador registra un ajuste de caja: ingresa el efectivo contado, el sistema calcula la diferencia con el saldo esperado (faltante o sobrante) y la guarda con motivo, usuario, fecha y hora. Desde ese momento el saldo esperado es el efectivo contado.
-- **RF-CAJ-15** El administrador consulta el historial de movimientos de caja: apertura, ventas en efectivo, retiros, ingresos, ajustes, anulaciones y cierre, con fecha, hora y usuario.
+- **RF-CAJ-15** El administrador consulta el historial de movimientos de caja: apertura, ventas en efectivo, retiros, correcciones de retiro, ingresos, ajustes, anulaciones y cierre, con fecha, hora y usuario.
 - **RF-CAJ-16** El administrador ve el saldo esperado de la caja en cualquier momento y al registrar un retiro, un ingreso o un ajuste. El cajero no ve el saldo.
+- **RF-CAJ-17** Dentro de un turno abierto pueden vender quien lo abrió y cualquier administrador. Otro cajero no puede vender en él. Cada venta queda a nombre del usuario que la cobró, y el reporte del turno suma todas sus ventas.
+- **RF-CAJ-18** Si la app se cierra con un turno abierto, al volver a abrirla el turno sigue abierto y solo puede continuar quien lo abrió o un administrador.
 
 ## Catálogo (CAT)
 
@@ -54,7 +57,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 
 - **RF-VEN-01** El cajero busca un producto por nombre o por código de barras.
 - **RF-VEN-02** Al escanear un código de barras con el lector, el producto se agrega al carrito.
-- **RF-VEN-03** Para lo que no tiene código de barras ni está en el catálogo (por ejemplo, frutas y verduras pesadas en balanza), el cajero agrega al carrito un ítem por monto libre: ingresa solo el monto a cobrar y continúa el flujo de cobro. Ese ítem no descuenta stock. Tope o confirmación sobre cierto monto: [POR CONFIRMAR].
+- **RF-VEN-03** Para lo que no tiene código de barras ni está en el catálogo (por ejemplo, frutas y verduras pesadas en balanza), el cajero agrega al carrito un ítem por monto libre: ingresa solo el monto a cobrar y continúa el flujo de cobro. El monto ingresado incluye IVA. El cajero puede agregar una descripción opcional. Ese ítem no descuenta stock. Tope o confirmación sobre cierto monto: [POR CONFIRMAR].
 - **RF-VEN-04** El cajero cambia la cantidad de un producto del carrito (número entero, mínimo 1) y lo quita del carrito.
 - **RF-VEN-05** El cajero cancela la compra en curso antes de cobrar. El carrito queda vacío y el stock no cambia.
 - **RF-VEN-06** Un producto con stock menor o igual a 0 aparece en la búsqueda con el aviso "Sin stock", pero se puede agregar al carrito y vender igual: si está en la góndola, hay stock.
@@ -64,9 +67,10 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 - **RF-VEN-10** Cobro en efectivo: el cajero ingresa el monto recibido en efectivo y el sistema calcula el vuelto. El vuelto se calcula solo sobre la parte pagada en efectivo.
 - **RF-VEN-11** Cobro con tarjeta: el cajero registra el monto pagado con tarjeta, que no puede superar lo que falta por pagar. El sistema no pide ni guarda datos de la tarjeta.
 - **RF-VEN-12** Una venta se puede pagar con más de un medio de pago (efectivo y tarjeta). La suma de los pagos debe cubrir el total y solo el efectivo puede generar vuelto.
-- **RF-VEN-13** Al confirmar el cobro, la venta queda registrada con fecha, hora, cajero, turno, detalle (producto o ítem por monto libre, cantidad y precio unitario), total, IVA y detalle de pagos (monto pagado con cada medio de pago).
+- **RF-VEN-13** Al confirmar el cobro, la venta queda registrada con fecha, hora, usuario que la cobró, turno, detalle (producto o ítem por monto libre, cantidad y precio unitario), total, IVA y detalle de pagos (monto pagado con cada medio de pago).
 - **RF-VEN-14** Al confirmar el cobro, el stock de cada producto se descuenta en la misma operación. Nunca queda una venta sin descuento de stock ni al revés.
-- **RF-VEN-15** El sistema genera un comprobante interno con número correlativo por sucursal, fecha, detalle, total y medios de pago. Indica que no es un documento tributario. Se imprime en una impresora térmica si hay una conectada. Si no hay impresora o la impresión falla, la venta se cobra igual, el comprobante se muestra en pantalla y se puede reimprimir después. El administrador puede reimprimir cualquier comprobante; el cajero, solo los de ventas de su turno abierto. Cada reimpresión queda registrada con fecha, hora y usuario.
+- **RF-VEN-15** El sistema genera un comprobante interno con número correlativo por caja, fecha, detalle, total y medios de pago. Indica que no es un documento tributario. Se imprime en una impresora térmica si hay una conectada. Si no hay impresora o la impresión falla, la venta se cobra igual, el comprobante se muestra en pantalla y se puede reimprimir después. El administrador puede reimprimir cualquier comprobante; el cajero, solo los de ventas de su turno abierto. Cada reimpresión queda registrada con fecha, hora y usuario.
+- **RF-VEN-16** El número del comprobante empieza en 1, nunca se reinicia ni se reutiliza y no tiene huecos: se asigna en la misma operación que registra la venta (RNF-CON-01). Es por caja para que, en la v2, dos cajas sin conexión no emitan números repetidos (ADR-002). Una venta anulada conserva su número. Una reimpresión indica "COPIA".
 
 ## Anulación (ANU)
 
@@ -92,7 +96,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 ## Reportes (REP)
 
 - **RF-REP-01** El administrador consulta el reporte de un turno: cantidad de ventas, total vendido, total por medio de pago, IVA y ventas anuladas.
-- **RF-REP-02** El administrador consulta el reporte de un día, de una semana o de un mes con los mismos datos, sumando los turnos del período elegido.
+- **RF-REP-02** El administrador consulta el reporte de un día, de una semana o de un mes con los mismos datos, sumando los turnos del período elegido. Un turno pertenece al día en que se abrió, aunque cierre después de medianoche.
 - **RF-REP-03** El administrador consulta el historial de ventas y el detalle de cada una: productos, cantidades, precios y medio de pago.
 
 ## Respaldo (RES)
