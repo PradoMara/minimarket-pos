@@ -17,3 +17,5 @@
 - [ADR-001: Stack tecnológico](adr/ADR-001-stack.md)
 - [ADR-002: Monolito modular offline-first](adr/ADR-002-monolito-modular-offline-first.md)
 - [ADR-003: Desarrollo asistido por agentes con supervisión humana](adr/ADR-003-desarrollo-con-agentes.md)
+- [ADR-004: Modelo de datos multisucursal desde la v1](adr/ADR-004-modelo-multisucursal-desde-v1.md)
+- [ADR-005: Autenticación local en la v1](adr/ADR-005-autenticacion-local-v1.md)
