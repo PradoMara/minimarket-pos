@@ -29,7 +29,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 - **RF-CAJ-02** El cajero o el administrador abre su turno. Solo puede haber un turno abierto a la vez.
 - **RF-CAJ-03** Al abrir el turno, el saldo inicial es el saldo esperado actual de la caja (el del cierre anterior, más los movimientos de caja hechos entre turnos), cargado automáticamente. No se ingresa a mano.
 - **RF-CAJ-04** La primera vez que se usa la caja, el saldo inicial lo ingresa el administrador en el asistente de primer inicio (RF-USR-05).
-- **RF-CAJ-05** El usuario que abrió el turno lo cierra. El administrador también puede cerrar el turno abierto por otro usuario. No hay duración máxima de turno.
+- **RF-CAJ-05** El usuario que abrió el turno lo cierra. En casos excepcionales, el administrador puede cerrar el turno abierto por otro usuario; en ese caso el cierre y el conteo quedan a nombre del administrador. No hay duración máxima de turno.
 - **RF-CAJ-06** Al cerrar, el sistema calcula el saldo esperado de la caja (el efectivo que debería haber): saldo inicial + efectivo recibido − vuelto − retiros ± correcciones de retiro − anulaciones en efectivo + ingresos de efectivo ± ajustes de caja. Quien cierra ingresa el efectivo contado sin ver el saldo esperado (cierre a ciegas). El sistema guarda el conteo y la diferencia con el saldo esperado (faltante o sobrante); solo el administrador ve el saldo esperado y la diferencia. El conteo no cambia el saldo esperado: si corresponde, el administrador lo corrige con un ajuste de caja (RF-CAJ-14).
 - **RF-CAJ-07** El saldo esperado al cerrar, más los movimientos de caja posteriores, es el saldo inicial del siguiente turno (RF-CAJ-03).
 - **RF-CAJ-08** El administrador registra un retiro de efectivo con monto y motivo. El sistema guarda automáticamente la fecha, la hora y el usuario.
@@ -43,6 +43,10 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 - **RF-CAJ-16** El administrador ve el saldo esperado de la caja en cualquier momento y al registrar un retiro, un ingreso o un ajuste. El cajero no ve el saldo.
 - **RF-CAJ-17** Dentro de un turno abierto pueden vender quien lo abrió y cualquier administrador. Otro cajero no puede vender en él. Cada venta queda a nombre del usuario que la cobró, y el reporte del turno suma todas sus ventas.
 - **RF-CAJ-18** Si la app se cierra con un turno abierto, al volver a abrirla el turno sigue abierto y solo puede continuar quien lo abrió o un administrador.
+- **RF-CAJ-19** La acción de cerrar turno está en un lugar separado de la pantalla de venta (carrito y total a pagar), para que no se cierre el turno por error durante una venta. La ubicación exacta se define en el diseño de la interfaz.
+- **RF-CAJ-20** Al cerrar el turno, si hay un carrito sin cobrar, el sistema lo descarta: no se registra una venta ni se descuenta stock.
+- **RF-CAJ-21** El efectivo contado se ingresa una sola vez al cerrar y no se puede modificar después. Un error en el conteo lo corrige el administrador con un ajuste de caja (RF-CAJ-14).
+- **RF-CAJ-22** El cajero no recibe un resumen del cierre. El cierre queda registrado y el administrador lo consulta en el reporte del turno (RF-REP-01).
 
 ## Catálogo (CAT)
 
@@ -95,7 +99,7 @@ El sistema no detecta faltantes ni robos: solo informa cuánto efectivo debería
 
 ## Reportes (REP)
 
-- **RF-REP-01** El administrador consulta el reporte de un turno: cantidad de ventas, total vendido, total por medio de pago, IVA y ventas anuladas.
+- **RF-REP-01** El administrador consulta el reporte de un turno: cantidad de ventas, total vendido, total por medio de pago, IVA, ventas anuladas y, si el turno está cerrado, quién lo cerró, el efectivo contado, el saldo esperado y la diferencia.
 - **RF-REP-02** El administrador consulta el reporte de un día, de una semana o de un mes con los mismos datos, sumando los turnos del período elegido. Un turno pertenece al día en que se abrió, aunque cierre después de medianoche.
 - **RF-REP-03** El administrador consulta el historial de ventas y el detalle de cada una: productos, cantidades, precios y medio de pago.
 
